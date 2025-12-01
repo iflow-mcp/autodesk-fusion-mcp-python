@@ -110,7 +110,7 @@ async def generate_cube(edge_mm: float = 20.0) -> str:
         return f"❌ Error creating cube: {e}"
 
 # ──────────────────────────────  Main  ───────────────────────────────
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(
         description="Fusion MCP Server – headless Fusion automation via APS"
     )
@@ -123,3 +123,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     logging.info(f"Starting Fusion MCP server with transport: {args.transport}")
     mcp.run(transport=args.transport)
+
+if __name__ == "__main__":
+    main()
